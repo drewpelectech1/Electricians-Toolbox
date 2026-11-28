@@ -454,7 +454,7 @@ const categories = {
       {
         name: "4-Point Saddle Calculator",
         description: "Calculate four-point saddle bends",
-        action: "soon"
+        action: "saddle4"
       },
       {
         name: "Parallel Offset Calculator",
@@ -555,16 +555,20 @@ function openCategory(category) {
 
     button.onclick = function() {
 
-      if (tool.action === "offset") {
-  openCalculator();
-} else if (tool.action === "saddle") {
-  openSaddleCalculator();
-} else {
-  alert("This tool is coming soon!");
-}
-      
+  if (tool.action === "offset") {
+    openCalculator();
 
-    };
+  } else if (tool.action === "saddle") {
+    openSaddleCalculator();
+
+  } else if (tool.action === "saddle4") {
+    openFourPointSaddle();
+
+  } else {
+    alert("This tool is coming soon!");
+  }
+
+};
 
     toolsContainer.appendChild(button);
 
@@ -601,6 +605,11 @@ function openCalculator() {
   hideAllPages();
   document.getElementById("saddleCalculator").style.display = "block";
 }
+    function openFourPointSaddle() {
+    hideAllPages();
+    document.getElementById("fourPointSaddle").style.display = "block";
+}
+
 function calculateSaddle() {
   const height = parseMeasurement(
     document.getElementById("saddleHeight").value
@@ -796,7 +805,7 @@ function resetCalculator() {
 
 </script>
 <!-- 4-POINT SADDLE CALCULATOR -->
-<div id="fourPointSaddle" style="max-width:520px;margin:30px auto;padding:24px;background:#111827;color:white;border-radius:16px;font-family:Arial,sans-serif;box-shadow:0 4px 15px rgba(0,0,0,.3);">
+<div id="fourPointSaddle" style="display:none;max-width:520px;margin:30px auto;padding:24px;background:#111827;color:white;border-radius:16px;font-family:Arial,sans-serif;box-shadow:0 4px 15px rgba(0,0,0,.3);">
 
   <h2 style="text-align:center;color:#38bdf8;margin-top:0;">4-Point Saddle Calculator</h2>
   <p style="text-align:center;color:#9ca3af;">Calculate your saddle layout</p>
