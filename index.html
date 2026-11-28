@@ -795,6 +795,181 @@ function resetCalculator() {
 }
 
 </script>
+<!-- 4-POINT SADDLE CALCULATOR -->
+<div id="fourPointSaddle" style="max-width:520px;margin:30px auto;padding:24px;background:#111827;color:white;border-radius:16px;font-family:Arial,sans-serif;box-shadow:0 4px 15px rgba(0,0,0,.3);">
+
+  <h2 style="text-align:center;color:#38bdf8;margin-top:0;">4-Point Saddle Calculator</h2>
+  <p style="text-align:center;color:#9ca3af;">Calculate your saddle layout</p>
+
+  <label style="display:block;margin-top:18px;">Obstacle Height (inches)</label>
+  <input id="fpHeight" type="number" step="0.125" min="0" placeholder="Enter height"
+  style="width:100%;padding:12px;margin-top:6px;border-radius:8px;border:1px solid #374151;background:#1f2937;color:white;font-size:16px;">
+
+  <label style="display:block;margin-top:18px;">Obstacle Width (inches)</label>
+  <input id="fpWidth" type="number" step="0.125" min="0" placeholder="Enter width"
+  style="width:100%;padding:12px;margin-top:6px;border-radius:8px;border:1px solid #374151;background:#1f2937;color:white;font-size:16px;">
+
+  <label style="display:block;margin-top:18px;">Additional Clearance (inches)</label>
+  <input id="fpClearance" type="number" step="0.125" min="0" value="0"
+  style="width:100%;padding:12px;margin-top:6px;border-radius:8px;border:1px solid #374151;background:#1f2937;color:white;font-size:16px;">
+
+  <label style="display:block;margin-top:18px;">Bend Angle</label>
+  <select id="fpAngle"
+  style="width:100%;padding:12px;margin-top:6px;border-radius:8px;border:1px solid #374151;background:#1f2937;color:white;font-size:16px;">
+    <option value="22.5">22.5°</option>
+    <option value="30" selected>30°</option>
+    <option value="45">45°</option>
+    <option value="60">60°</option>
+  </select>
+
+  <button onclick="calculateFourPointSaddle()"
+  style="width:100%;padding:14px;margin-top:22px;border:none;border-radius:8px;background:#2563eb;color:white;font-size:17px;font-weight:bold;cursor:pointer;">
+    CALCULATE SADDLE
+  </button>
+
+  <button onclick="resetFourPointSaddle()"
+  style="width:100%;padding:12px;margin-top:10px;border:none;border-radius:8px;background:#374151;color:white;font-size:15px;cursor:pointer;">
+    RESET
+  </button>
+
+  <div id="fpError" style="color:#f87171;margin-top:15px;text-align:center;"></div>
+
+  <div id="fpResults" style="display:none;margin-top:24px;padding:18px;background:#1f2937;border-radius:12px;">
+
+    <h3 style="color:#38bdf8;margin-top:0;">Bend Layout</h3>
+
+    <div style="margin:12px 0;">
+      <strong>Bend 1 → Bend 2:</strong>
+      <div id="fpOffset1" style="color:#4ade80;font-size:22px;margin-top:5px;"></div>
+    </div>
+
+    <div style="margin:12px 0;">
+      <strong>Bend 2 → Bend 3:</strong>
+      <div id="fpCenter" style="color:#4ade80;font-size:22px;margin-top:5px;"></div>
+    </div>
+
+    <div style="margin:12px 0;">
+      <strong>Bend 3 → Bend 4:</strong>
+      <div id="fpOffset2" style="color:#4ade80;font-size:22px;margin-top:5px;"></div>
+    </div>
+
+    <hr style="border-color:#374151;margin:20px 0;">
+
+    <div style="margin:12px 0;">
+      <strong>Total Distance (Bend 1 → Bend 4):</strong>
+      <div id="fpTotal" style="color:#facc15;font-size:25px;font-weight:bold;margin-top:5px;"></div>
+    </div>
+
+    <div style="margin:12px 0;">
+      <strong>Estimated Total Shrink:</strong>
+      <div id="fpShrink" style="color:#facc15;font-size:22px;margin-top:5px;"></div>
+    </div>
+
+    <div style="margin-top:24px;">
+      <h3 style="color:#38bdf8;">Bend Sequence</h3>
+
+      <div style="display:flex;justify-content:space-between;align-items:center;text-align:center;margin-top:20px;gap:4px;">
+
+        <div style="flex:1;">
+          <div style="font-size:26px;">↗</div>
+          <strong>BEND 1</strong>
+        </div>
+
+        <div style="flex:1;">
+          <div style="font-size:26px;">↘</div>
+          <strong>BEND 2</strong>
+        </div>
+
+        <div style="flex:1;">
+          <div style="font-size:26px;">↗</div>
+          <strong>BEND 3</strong>
+        </div>
+
+        <div style="flex:1;">
+          <div style="font-size:26px;">↘</div>
+          <strong>BEND 4</strong>
+        </div>
+
+      </div>
+
+      <div style="margin-top:20px;padding:14px;background:#111827;border-radius:8px;color:#d1d5db;font-size:13px;line-height:1.6;">
+        The two outside bend pairs form the offsets. The center section spans the obstacle. Measurements are center-to-center between bends.
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+function calculateFourPointSaddle() {
+
+  const height = parseFloat(document.getElementById("fpHeight").value);
+  const width = parseFloat(document.getElementById("fpWidth").value);
+  const clearance = parseFloat(document.getElementById("fpClearance").value) || 0;
+  const angle = parseFloat(document.getElementById("fpAngle").value);
+
+  const error = document.getElementById("fpError");
+  const results = document.getElementById("fpResults");
+
+  error.textContent = "";
+  results.style.display = "none";
+
+  if (isNaN(height) || isNaN(width) || height <= 0 || width < 0 || clearance < 0) {
+    error.textContent = "Enter a valid obstacle height and width.";
+    return;
+  }
+
+  const effectiveHeight = height + clearance;
+
+  const multipliers = {
+    22.5: 2.6,
+    30: 2,
+    45: 1.4,
+    60: 1.2
+  };
+
+  const shrinkRates = {
+    22.5: 0.1875,
+    30: 0.25,
+    45: 0.375,
+    60: 0.5
+  };
+
+  const multiplier = multipliers[angle];
+  const shrinkRate = shrinkRates[angle];
+
+  const offsetSpacing = effectiveHeight * multiplier;
+  const totalDistance = (offsetSpacing * 2) + width;
+  const totalShrink = effectiveHeight * shrinkRate * 2;
+
+  document.getElementById("fpOffset1").textContent =
+    offsetSpacing.toFixed(2) + ' inches';
+
+  document.getElementById("fpCenter").textContent =
+    width.toFixed(2) + ' inches';
+
+  document.getElementById("fpOffset2").textContent =
+    offsetSpacing.toFixed(2) + ' inches';
+
+  document.getElementById("fpTotal").textContent =
+    totalDistance.toFixed(2) + ' inches';
+
+  document.getElementById("fpShrink").textContent =
+    totalShrink.toFixed(2) + ' inches';
+
+  results.style.display = "block";
+}
+
+function resetFourPointSaddle() {
+
+  document.getElementById("fpHeight").value = "";
+  document.getElementById("fpWidth").value = "";
+  document.getElementById("fpClearance").value = "0";
+  document.getElementById("fpAngle").value = "30";
+  document.getElementById("fpResults").style.display = "none";
+  document.getElementById("fpError").textContent = "";
+}
+</script>
 
 </body>
 </html>
