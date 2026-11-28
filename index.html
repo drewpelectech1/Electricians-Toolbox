@@ -91,10 +91,12 @@ h1 {
 }
 
 .back-button {
-  background: #00a6ff;
-  margin-bottom: 15px;
+    background: linear-gradient(135deg, #0ea5e9, #2563eb);
+    color: white;
+    margin-bottom: 15px;
+    border: none;
+    box-shadow: 0 4px 12px rgba(14, 165, 233, 0.25);
 }
-
 label {
   display: block;
   margin-top: 20px;
@@ -806,8 +808,7 @@ function resetCalculator() {
 </script>
 <!-- 4-POINT SADDLE CALCULATOR -->
 <div id="fourPointSaddle" style="display:none;max-width:520px;margin:30px auto;padding:24px;background:#111827;color:white;border-radius:16px;font-family:Arial,sans-serif;box-shadow:0 4px 15px rgba(0,0,0,.3);">
-<button onclick="showHome()" style="display:block;width:100%;padding:12px;margin-bottom:20px;background:#374151;color:white;border:none;border-radius:8px;font-size:16px;font-weight:bold;cursor:pointer;">← BACK TO HOME</button>
-
+<button class="back-button" onclick="showHome()">
   <h2 style="text-align:center;color:#38bdf8;margin-top:0;">4-Point Saddle Calculator</h2>
   <p style="text-align:center;color:#9ca3af;">Calculate your saddle layout</p>
 
