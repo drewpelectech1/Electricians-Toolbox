@@ -50,46 +50,9 @@ h1 {
   gap: 12px;
 }
 
-.tile::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    z-index: 999;
 
-    background:
-        radial-gradient(circle, red 50%, transparent 55%) 10px 10px,
-        radial-gradient(circle, red 50%, transparent 55%) calc(100% - 10px) 10px,
-        radial-gradient(circle, red 50%, transparent 55%) 10px calc(100% - 10px),
-        radial-gradient(circle, red 50%, transparent 55%) calc(100% - 10px) calc(100% - 10px);
 
-    background-size: 20px 20px;
-    background-repeat: no-repeat;
-}
 
-/* INDUSTRIAL CORNER SCREWS */
-.tile::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    z-index: 10;
-
-    background-image:
-        radial-gradient(circle, #ccc 0%, #777 45%, #333 70%, transparent 72%),
-        radial-gradient(circle, #ccc 0%, #777 45%, #333 70%, transparent 72%),
-        radial-gradient(circle, #ccc 0%, #777 45%, #333 70%, transparent 72%),
-        radial-gradient(circle, #ccc 0%, #777 45%, #333 70%, transparent 72%);
-
-    background-size: 16px 16px;
-    background-repeat: no-repeat;
-
-    background-position:
-        10px 10px,
-        calc(100% - 10px) 10px,
-        10px calc(100% - 10px),
-        calc(100% - 10px) calc(100% - 10px);
-}
 
 /* METALLIC EDGE ACCENTS */
 .tile::after {
