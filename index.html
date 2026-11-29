@@ -51,38 +51,56 @@ h1 {
 }
 
 .tile {
-  background: #334b6b;
-  border: 1px solid #475569;
-  border-radius: 12px;
-  padding: 18px 10px;
-  color: white;
-  min-height: 125px;
-  margin: 0;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  gap: 9px;
-  cursor: pointer;
+    background: linear-gradient(145deg, #151a22, #080b10);
+    border: 2px solid #68727e;
+    border-radius: 14px;
+    padding: 22px 14px;
+    color: white;
+    min-height: 165px;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    box-shadow:
+        inset 0 0 12px rgba(0,0,0,0.8),
+        0 0 8px rgba(0,140,255,0.25);
+    transition: all 0.25s ease;
 }
-
 .tile:hover {
-  background: #405f85;
+    transform: translateY(-4px);
+    border-color: #00aaff;
+    box-shadow:
+        inset 0 0 15px rgba(0,0,0,0.8),
+        0 0 18px rgba(0,170,255,0.55);
 }
 
 .tile-icon {
-  font-size: 28px;
+    font-size: 38px;
+    filter: drop-shadow(0 0 6px rgba(0,170,255,0.45));
 }
 
 .tile-title {
-  font-size: 14px;
-  font-weight: bold;
+    font-size: 17px;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    text-align: center;
+    color: #f5f7fa;
+    text-shadow: 0 0 8px rgba(0,140,255,0.25);
 }
 
 .tile-description {
-  color: #cbd5e1;
-  font-size: 11px;
-  font-weight: normal;
+    color: #cbd5e1;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    text-align: center;
 }
 
 .tool-button {
@@ -527,42 +545,42 @@ button:active {
   <div class="home-grid">
 
     <button class="tile" onclick="openCategory('conduit')">
-      <span class="tile-icon">📐</span>
-      <span class="tile-title">Conduit Calculators</span>
-      <span class="tile-description">OFFSETS, SADDLES and BENDS</span>
+        <span class="tile-icon">📐</span>
+        <span class="tile-title">CONDUIT CALCULATORS</span>
+        <span class="tile-description">OFFSETS, SADDLES & BENDS</span>
     </button>
 
     <button class="tile" onclick="openCategory('electrical')">
-      <span class="tile-icon">🧮</span>
-      <span class="tile-title">Electrical Calculators</span>
-      <span class="tile-description">OHM'S LAW and VOLTAGE DROP</span>
+        <span class="tile-icon">⚡</span>
+        <span class="tile-title">ELECTRICAL CALCULATORS</span>
+        <span class="tile-description">OHM'S LAW & VOLTAGE DROP</span>
     </button>
 
     <button class="tile" onclick="openCategory('wire')">
-      <span class="tile-icon">🔌</span>
-      <span class="tile-title">Wire & Conduit</span>
-      <span class="tile-description">SIZING and CONDUIT FILL</span>
+        <span class="tile-icon">🔌</span>
+        <span class="tile-title">WIRE & CONDUIT</span>
+        <span class="tile-description">SIZING & CONDUIT FILL</span>
     </button>
 
     <button class="tile" onclick="openCategory('motors')">
-      <span class="tile-icon">⚙️</span>
-      <span class="tile-title">Motors & Controls</span>
-      <span class="tile-description">MOTORS and TRANSFORMERS</span>
+        <span class="tile-icon">⚙️</span>
+        <span class="tile-title">MOTORS & CONTROLS</span>
+        <span class="tile-description">MOTORS & TRANSFORMERS</span>
     </button>
 
     <button class="tile" onclick="openCategory('reference')">
-      <span class="tile-icon">📖</span>
-      <span class="tile-title">Electrical Reference</span>
-      <span class="tile-description">FORMULAS and REFRENCES</span>
+        <span class="tile-icon">📖</span>
+        <span class="tile-title">ELECTRICAL REFERENCE</span>
+        <span class="tile-description">FORMULAS & REFERENCES</span>
     </button>
 
     <button class="tile" onclick="openCategory('field')">
-      <span class="tile-icon">📏</span>
-      <span class="tile-title">Field Tools</span>
-      <span class="tile-description">MEASUREMENTS and CONVERSIONS</span>
+        <span class="tile-icon">🛠️</span>
+        <span class="tile-title">FIELD TOOLS</span>
+        <span class="tile-description">MEASUREMENTS & CONVERSIONS</span>
     </button>
 
-  </div>
+</div>
 
   <p class="footer">
 DESIGNED IN THE FIELD. BUILT FOR THE FIELD.
