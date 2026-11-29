@@ -1,4 +1,4 @@
-# Electrician's Toolbox
+# VOLTWISE
 
 ## Our Mission
 Build a professional, easy-to-use electrical toolbox designed for working electricians, apprentices, and contractors.
