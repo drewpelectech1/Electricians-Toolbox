@@ -616,8 +616,39 @@ function openCalculator() {
 function openParallelOffset() {
     hideAllPages();
     document.getElementById("parallelOffset").style.display = "block";
+    updateParallelPipeSizes();
 }
-function calculateSaddle() {
+function updateParallelPipeSizes() {
+    const count = parseInt(document.getElementById("parallelCount").value, 10);
+    const container = document.getElementById("parallelPipeSizes");
+
+    container.innerHTML = "";
+
+    if (!Number.isFinite(count) || count < 1) {
+        return;
+    }
+
+    const sizes = ["1/2", "3/4", "1", "1-1/4", "1-1/2", "2", "2-1/2", "3", "3-1/2", "4"];
+
+    for (let i = 1; i <= count; i++) {
+        const label = document.createElement("label");
+        label.textContent = "Conduit " + i + " size:";
+
+        const select = document.createElement("select");
+        select.id = "parallelPipeSize" + i;
+
+        sizes.forEach(size => {
+            const option = document.createElement("option");
+            option.value = size;
+            option.textContent = size + " inch";
+            select.appendChild(option);
+        });
+
+        container.appendChild(label);
+        container.appendChild(select);
+    }
+}
+    function calculateSaddle() {
   const height = parseMeasurement(
     document.getElementById("saddleHeight").value
   );
@@ -922,8 +953,7 @@ function resetCalculator() {
     <h3>CONDUIT BANK SETUP</h3>
 
     <label for="parallelCount">Number of conduits:</label>
-    <input type="number" id="parallelCount" min="2" value="4">
-
+<input type="number" id="parallelCount" min="2" value="4" oninput="updateParallelPipeSizes()">
     <label for="parallelSpacing">Center-to-center spacing (inches):</label>
     <input type="number" id="parallelSpacing" min="0" step="0.125" value="3">
 
