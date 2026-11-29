@@ -187,6 +187,11 @@ button:active {
     font-size: 12px;
   }
 }
+  #parallelOverheadDiagram {
+    margin-top: 20px;
+    overflow-x: auto;
+    padding: 10px;
+}
 </style>
 </head>
 
@@ -983,6 +988,7 @@ function resetCalculator() {
     <div class="calculator-card">
         <h3>PARALLEL OFFSET RESULTS</h3>
         <div id="parallelResultsOutput"></div>
+      <div id="parallelOverheadDiagram"></div>
     </div>
 </div>
 
@@ -991,9 +997,47 @@ function resetCalculator() {
     function calculateParallelOffset() {
     const results = document.getElementById("parallelResults");
     const output = document.getElementById("parallelResultsOutput");
-
+    const diagram = document.getElementById("parallelOverheadDiagram");
+      const count = parseInt(document.getElementById("parallelCount").value, 10);
+const spacing = parseFloat(document.getElementById("parallelSpacing").value);
+const height = parseFloat(document.getElementById("parallelHeight").value);
+const angle = parseFloat(document.getElementById("parallelAngle").value);
+const pipeSizes = [];
+      for (let i = 1; i <= count; i++) {
+    pipeSizes.push(document.getElementById("parallelPipeSize" + i).value);
+}
+      const pipeDiameters = pipeSizes.map(size => {
+    const diameters = {
+        "1/2": 0.840,
+        "3/4": 1.050,
+        "1": 1.315,
+        "1-1/4": 1.660,
+        "1-1/2": 1.900,
+        "2": 2.375,
+        "2-1/2": 2.875,
+        "3": 3.500,
+        "3-1/2": 4.000,
+        "4": 4.500
+    };
+    return diameters[size];
+});
+if (pipeDiameters.some(d => !Number.isFinite(d))) {
+    output.innerHTML = "Please select valid conduit sizes.";
     results.style.display = "block";
-    output.innerHTML = "Calculation engine coming soon.";
+    return;
+}
+      
+    results.style.display = "block";
+    output.innerHTML = "Parallel conduit layout calculations will appear here.";
+    diagram.innerHTML = "";
+     let positions = [pipeDiameters[0] / 2];
+let currentPosition = positions[0];
+
+for (let i = 1; i < count; i++) {
+    currentPosition += pipeDiameters[i - 1] / 2 + spacing + pipeDiameters[i] / 2;
+    positions.push(currentPosition);
+}
+      const totalWidth = positions[count - 1] + pipeDiameters[count - 1] / 2;
 }
 function calculateFourPointSaddle() {
 
