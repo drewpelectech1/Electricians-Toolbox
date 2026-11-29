@@ -7,6 +7,7 @@
 <title>ELECTRICIANS FIELD KIT</title>
 
 <style>
+  @import url('https://fonts.googleapis.com/css2?family=Exo+2:wght@400;500;600;700;800&family=Oxanium:wght@400;500;600;700;800&display=swap');
 * {
   box-sizing: border-box;
 }
@@ -206,7 +207,157 @@ button:active {
     margin: 0 auto 20px auto;
     border-radius: 12px ;
   }
-  </style>
+  /* ==============================
+  VOLTWISE INDUSTRIAL HOME DESIGN
+  ============================== */
+
+#homePage {
+    background:
+        linear-gradient(rgba(8,12,18,0.88), rgba(8,12,18,0.94)),
+        repeating-linear-gradient(
+            45deg,
+            #353b42 0px,
+            #353b42 4px,
+            #242a30 4px,
+            #242a30 12px
+        );
+    border: 1px solid #384654;
+    border-radius: 18px;
+    padding: 20px;
+    box-shadow:
+        0 0 25px rgba(0,140,255,0.12),
+        inset 0 0 25px rgba(0,0,0,0.6);
+}
+
+/* VOLTWISE LOGO */
+
+.home-logo {
+    display: block;
+    width: 100%;
+    max-width: 700px;
+    height: auto;
+    margin: 0 auto 20px auto;
+    border-radius: 12px;
+}
+
+/* HOME PAGE SUBTITLE */
+
+#homePage .subtitle {
+    font-family: 'Exo 2', sans-serif;
+    font-weight: 600;
+    letter-spacing: 2px;
+    color: #c5d4e2;
+    text-align: center;
+    text-transform: uppercase;
+}
+
+/* HOME TILE GRID */
+
+#homePage .home-grid {
+    gap: 16px;
+}
+
+/* INDUSTRIAL TILES */
+
+#homePage .tile {
+    position: relative;
+    overflow: hidden;
+    font-family: 'Exo 2', sans-serif;
+    background:
+        linear-gradient(145deg, #303943, #141a21 65%, #202a34);
+    border: 2px solid #526273;
+    border-radius: 14px;
+    box-shadow:
+        inset 0 1px 0 rgba(255,255,255,0.12),
+        inset 0 -5px 15px rgba(0,0,0,0.5),
+        0 5px 12px rgba(0,0,0,0.45);
+    transition:
+        transform 0.18s ease,
+        box-shadow 0.18s ease,
+        border-color 0.18s ease;
+}
+
+/* BLUE INDUSTRIAL ACCENT */
+
+#homePage .tile::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        #00aaff,
+        #56c8ff,
+        #00aaff,
+        transparent
+    );
+    box-shadow: 0 0 12px #008cff;
+}
+
+/* TILE TITLES */
+
+#homePage .tile-title {
+    font-family: 'Oxanium', sans-serif;
+    font-weight: 800;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: #f3f7fc;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.8);
+}
+
+/* TILE DESCRIPTIONS */
+
+#homePage .tile-description {
+    font-family: 'Exo 2', sans-serif;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    color: #aebdcb;
+}
+
+/* TILE ICONS */
+
+#homePage .tile-icon {
+    filter: drop-shadow(0 0 5px rgba(0,150,255,0.35));
+}
+
+/* DESKTOP HOVER EFFECT */
+
+@media (hover: hover) {
+    #homePage .tile:hover {
+        transform: translateY(-4px);
+        border-color: #00aaff;
+        box-shadow:
+            inset 0 1px 0 rgba(255,255,255,0.15),
+            0 0 18px rgba(0,145,255,0.35),
+            0 8px 18px rgba(0,0,0,0.5);
+    }
+}
+
+/* PRESS EFFECT */
+
+#homePage .tile:active {
+    transform: scale(0.98);
+}
+
+/* PHONE ADJUSTMENTS */
+
+@media (max-width: 600px) {
+    #homePage {
+        padding: 12px;
+    }
+
+    #homePage .home-grid {
+        gap: 12px;
+    }
+
+    #homePage .tile-title {
+        letter-spacing: 0.5px;
+    }
+}
+</style>
 </head>
 
 <body>
