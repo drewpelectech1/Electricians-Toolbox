@@ -81,13 +81,22 @@ h1 {
     position: absolute;
     inset: 0;
     pointer-events: none;
-    z-index: 5;
+    z-index: 10;
 
-    background:
-        radial-gradient(circle at 14px 14px, #d9d9d9 0px, #888888 2px, #454545 4px, transparent 5px),
-        radial-gradient(circle at calc(100% - 14px) 14px, #d9d9d9 0px, #888888 2px, #454545 4px, transparent 5px),
-        radial-gradient(circle at 14px calc(100% - 14px), #d9d9d9 0px, #888888 2px, #454545 4px, transparent 5px),
-        radial-gradient(circle at calc(100% - 14px) calc(100% - 14px), #d9d9d9 0px, #888888 2px, #454545 4px, transparent 5px);
+    background-image:
+        radial-gradient(circle, #ccc 0%, #777 45%, #333 70%, transparent 72%),
+        radial-gradient(circle, #ccc 0%, #777 45%, #333 70%, transparent 72%),
+        radial-gradient(circle, #ccc 0%, #777 45%, #333 70%, transparent 72%),
+        radial-gradient(circle, #ccc 0%, #777 45%, #333 70%, transparent 72%);
+
+    background-size: 16px 16px;
+    background-repeat: no-repeat;
+
+    background-position:
+        10px 10px,
+        calc(100% - 10px) 10px,
+        10px calc(100% - 10px),
+        calc(100% - 10px) calc(100% - 10px);
 }
 
 /* METALLIC EDGE ACCENTS */
