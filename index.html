@@ -81,26 +81,13 @@ h1 {
     position: absolute;
     inset: 0;
     pointer-events: none;
-    z-index: 3;
+    z-index: 5;
 
     background:
-        /* Screw heads */
-        radial-gradient(circle, #d9d9d9 0%, #888888 45%, #454545 70%, transparent 72%) 14px 14px,
-        radial-gradient(circle, #d9d9d9 0%, #888888 45%, #454545 70%, transparent 72%) calc(100% - 14px) 14px,
-        radial-gradient(circle, #d9d9d9 0%, #888888 45%, #454545 70%, transparent 72%) 14px calc(100% - 14px),
-        radial-gradient(circle, #d9d9d9 0%, #888888 45%, #454545 70%, transparent 72%) calc(100% - 14px) calc(100% - 14px),
-
-        /* Screw slots */
-        linear-gradient(135deg, transparent 43%, #292929 44%, #292929 56%, transparent 57%) 14px 14px,
-        linear-gradient(135deg, transparent 43%, #292929 44%, #292929 56%, transparent 57%) calc(100% - 14px) 14px,
-        linear-gradient(135deg, transparent 43%, #292929 44%, #292929 56%, transparent 57%) 14px calc(100% - 14px),
-        linear-gradient(135deg, transparent 43%, #292929 44%, #292929 56%, transparent 57%) calc(100% - 14px) calc(100% - 14px);
-
-    background-size:
-        18px 18px, 18px 18px, 18px 18px, 18px 18px,
-        10px 10px, 10px 10px, 10px 10px, 10px 10px;
-
-    background-repeat: no-repeat;
+        radial-gradient(circle at 14px 14px, #d9d9d9 0px, #888888 2px, #454545 4px, transparent 5px),
+        radial-gradient(circle at calc(100% - 14px) 14px, #d9d9d9 0px, #888888 2px, #454545 4px, transparent 5px),
+        radial-gradient(circle at 14px calc(100% - 14px), #d9d9d9 0px, #888888 2px, #454545 4px, transparent 5px),
+        radial-gradient(circle at calc(100% - 14px) calc(100% - 14px), #d9d9d9 0px, #888888 2px, #454545 4px, transparent 5px);
 }
 
 /* METALLIC EDGE ACCENTS */
