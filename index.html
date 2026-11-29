@@ -918,9 +918,36 @@ function resetCalculator() {
     <button onclick="showCategory()">← BACK TO CONDUIT CALCULATORS</button>
     <h2>PARALLEL OFFSET PLANNER</h2>
 
-    <p>Plan and align multiple conduits together.</p>
+<div class="calculator-card">
+    <h3>CONDUIT BANK SETUP</h3>
+
+    <label for="parallelCount">Number of conduits:</label>
+    <input type="number" id="parallelCount" min="2" value="4">
+
+    <label for="parallelSpacing">Center-to-center spacing (inches):</label>
+    <input type="number" id="parallelSpacing" min="0" step="0.125" value="3">
+
+    <label for="parallelHeight">Obstruction height (inches):</label>
+    <input type="number" id="parallelHeight" min="0" step="0.125" value="6">
+
+    <label for="parallelAngle">Bend angle:</label>
+    <select id="parallelAngle">
+        <option value="10">10°</option>
+        <option value="15">15°</option>
+        <option value="22.5">22.5°</option>
+        <option value="30" selected>30°</option>
+        <option value="45">45°</option>
+        <option value="60">60°</option>
+    </select>
 </div>
-<script>
+
+<div class="calculator-card">
+    <h3>INDIVIDUAL CONDUIT SIZES</h3>
+    <div id="parallelPipeSizes"></div>
+</div>
+
+</div>
+  <script>
 function calculateFourPointSaddle() {
 
   const height = parseFloat(document.getElementById("fpHeight").value);
