@@ -50,29 +50,21 @@ h1 {
   gap: 12px;
 }
 
-.tile {
+.tile::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 999;
+
     background:
-        radial-gradient(circle at 50% 0%, rgba(0,140,255,0.18), transparent 40%),
-        linear-gradient(145deg, #151a22, #080b10);
-    border: 3px solid #68727e;
-    border-radius: 12px;
-    padding: 22px 14px;
-    color: white;
-    min-height: 175px;
-    margin: 0;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    gap: 12px;
-    cursor: pointer;
-    position: relative;
-    overflow: hidden;
-    box-shadow:
-        inset 0 0 15px rgba(0,0,0,0.85),
-        inset 0 0 3px rgba(255,255,255,0.25),
-        0 0 8px rgba(0,140,255,0.25);
-    transition: all 0.25s ease;
+        radial-gradient(circle, red 50%, transparent 55%) 10px 10px,
+        radial-gradient(circle, red 50%, transparent 55%) calc(100% - 10px) 10px,
+        radial-gradient(circle, red 50%, transparent 55%) 10px calc(100% - 10px),
+        radial-gradient(circle, red 50%, transparent 55%) calc(100% - 10px) calc(100% - 10px);
+
+    background-size: 20px 20px;
+    background-repeat: no-repeat;
 }
 
 /* INDUSTRIAL CORNER SCREWS */
