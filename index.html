@@ -996,17 +996,26 @@ function resetCalculator() {
   <script>
     function calculateParallelOffset() {
     const results = document.getElementById("parallelResults");
-    const output = document.getElementById("parallelResultsOutput");
+    const output = document.getElementById("parallelResultOutput");
     const diagram = document.getElementById("parallelOverheadDiagram");
-      const count = parseInt(document.getElementById("parallelCount").value, 10);
-const spacing = parseFloat(document.getElementById("parallelSpacing").value);
-const height = parseFloat(document.getElementById("parallelHeight").value);
-const angle = parseFloat(document.getElementById("parallelAngle").value);
-const pipeSizes = [];
-      for (let i = 1; i <= count; i++) {
-    pipeSizes.push(document.getElementById("parallelPipeSize" + i).value);
-}
-      const pipeDiameters = pipeSizes.map(size => {
+
+    const count = parseInt(document.getElementById("parallelCount").value, 10);
+    const spacing = parseFloat(document.getElementById("parallelSpacing").value);
+    const height = parseFloat(document.getElementById("parallelHeight").value);
+    const angle = parseFloat(document.getElementById("parallelAngle").value);
+
+    const pipeSizes = [];
+
+    for (let i = 1; i <= count; i++) {
+        const sizeInput = document.getElementById("parallelPipeSize" + i);
+        if (!sizeInput) {
+            output.innerHTML = "Please select a conduit size for every pipe.";
+            results.style.display = "block";
+            return;
+        }
+        pipeSizes.push(sizeInput.value);
+    }
+
     const diameters = {
         "1/2": 0.840,
         "3/4": 1.050,
@@ -1019,25 +1028,181 @@ const pipeSizes = [];
         "3-1/2": 4.000,
         "4": 4.500
     };
-    return diameters[size];
-});
-if (pipeDiameters.some(d => !Number.isFinite(d))) {
-    output.innerHTML = "Please select valid conduit sizes.";
-    results.style.display = "block";
-    return;
-}
-      
-    results.style.display = "block";
-    output.innerHTML = "Parallel conduit layout calculations will appear here.";
-    diagram.innerHTML = "";
-     let positions = [pipeDiameters[0] / 2];
-let currentPosition = positions[0];
 
-for (let i = 1; i < count; i++) {
-    currentPosition += pipeDiameters[i - 1] / 2 + spacing + pipeDiameters[i] / 2;
+    const pipeDiameters = pipeSizes.map(size => diameters[size]);
+
+    if (
+        !Number.isFinite(count) ||
+        count < 2 ||
+        count > 20 ||
+        !Number.isFinite(spacing) ||
+        spacing < 0 ||
+        !Number.isFinite(height) ||
+        height <= 0 ||
+        !Number.isFinite(angle) ||
+        angle <= 0 ||
+        angle >= 90 ||
+        pipeDiameters.some(d => !Number.isFinite(d))
+    ) {
+        output.innerHTML = "Please enter valid values and select valid conduit sizes.";
+        results.style.display = "block";
+        diagram.innerHTML = "";
+        return;
+    }
+
+    const radians = angle * Math.PI / 180;
+    const travel = height / Math.sin(radians);
+    const bendDistance = height / Math.tan(radians);
+
+    const positions = [];
+    let currentPosition = pipeDiameters[0] / 2;
     positions.push(currentPosition);
-}
-      const totalWidth = positions[count - 1] + pipeDiameters[count - 1] / 2;
+
+    for (let i = 1; i < count; i++) {
+        currentPosition +=
+            pipeDiameters[i - 1] / 2 +
+            spacing +
+            pipeDiameters[i] / 2;
+
+        positions.push(currentPosition);
+    }
+
+    const totalWidth =
+        positions[count - 1] +
+        pipeDiameters[count - 1] / 2;
+
+    let tableHTML = `
+        <div style="overflow-x:auto;">
+        <table style="width:100%;border-collapse:collapse;">
+            <thead>
+                <tr>
+                    <th style="padding:8px;border-bottom:1px solid #ccc;">Conduit</th>
+                    <th style="padding:8px;border-bottom:1px solid #ccc;">Size</th>
+                    <th style="padding:8px;border-bottom:1px solid #ccc;">OD (in.)</th>
+                    <th style="padding:8px;border-bottom:1px solid #ccc;">Centerline (in.)</th>
+                </tr>
+            </thead>
+            <tbody>
+    `;
+
+    for (let i = 0; i < count; i++) {
+        tableHTML += `
+            <tr>
+                <td style="padding:8px;border-bottom:1px solid #ddd;">${i + 1}</td>
+                <td style="padding:8px;border-bottom:1px solid #ddd;">${pipeSizes[i]}"</td>
+                <td style="padding:8px;border-bottom:1px solid #ddd;">${pipeDiameters[i].toFixed(3)}</td>
+                <td style="padding:8px;border-bottom:1px solid #ddd;">${positions[i].toFixed(3)}</td>
+            </tr>
+        `;
+    }
+
+    tableHTML += `
+            </tbody>
+        </table>
+        </div>
+
+        <div style="margin-top:15px;padding:12px;border-radius:8px;background:rgba(128,128,128,0.12);">
+            <p><strong>Conduit bank total width:</strong> ${totalWidth.toFixed(3)} inches</p>
+            <p><strong>Clear spacing between conduits:</strong> ${spacing.toFixed(3)} inches</p>
+            <p><strong>Offset height:</strong> ${height.toFixed(3)} inches</p>
+            <p><strong>Bend angle:</strong> ${angle}°</p>
+            <p><strong>Calculated offset travel:</strong> ${travel.toFixed(3)} inches</p>
+            <p><strong>Distance between bends:</strong> ${bendDistance.toFixed(3)} inches</p>
+        </div>
+
+        <p style="font-size:0.85em;opacity:0.75;margin-top:10px;">
+            Offset travel and bend spacing are theoretical geometric calculations.
+            They do not include conduit-specific shrink, take-up, or manufacturer
+            bending adjustments.
+        </p>
+    `;
+
+    output.innerHTML = tableHTML;
+
+    const svgWidth = 900;
+    const padding = 60;
+    const availableWidth = svgWidth - padding * 2;
+    const scale = totalWidth > 0 ? availableWidth / totalWidth : 1;
+    const svgHeight = 260;
+    const centerY = 130;
+
+    let svg = `
+        <div style="margin-top:20px;">
+            <h3 style="text-align:center;">CONDUIT BANK OVERHEAD VIEW</h3>
+            <div style="overflow-x:auto;">
+            <svg viewBox="0 0 ${svgWidth} ${svgHeight}"
+                style="width:100%;min-width:500px;height:auto;"
+                xmlns="http://www.w3.org/2000/svg">
+
+                <line x1="${padding}" y1="${centerY}"
+                      x2="${svgWidth - padding}" y2="${centerY}"
+                      stroke="currentColor" stroke-opacity="0.15"
+                      stroke-width="1"/>
+
+    `;
+
+    for (let i = 0; i < count; i++) {
+        const radius = pipeDiameters[i] * scale / 2;
+        const x = padding + positions[i] * scale;
+
+        svg += `
+            <circle cx="${x}" cy="${centerY}"
+                    r="${radius}"
+                    fill="none"
+                    stroke="#F97316"
+                    stroke-width="3"/>
+
+            <text x="${x}" y="${centerY}"
+                  text-anchor="middle"
+                  dominant-baseline="middle"
+                  fill="currentColor"
+                  font-size="12"
+                  font-weight="bold">
+                ${i + 1}
+            </text>
+
+            <text x="${x}" y="${centerY + radius + 22}"
+                  text-anchor="middle"
+                  fill="currentColor"
+                  font-size="12">
+                ${pipeSizes[i]}"
+            </text>
+        `;
+    }
+
+    svg += `
+                <line x1="${padding}"
+                      y1="45"
+                      x2="${svgWidth - padding}"
+                      y2="45"
+                      stroke="currentColor"
+                      stroke-width="1.5"/>
+
+                <line x1="${padding}" y1="38"
+                      x2="${padding}" y2="52"
+                      stroke="currentColor"
+                      stroke-width="1.5"/>
+
+                <line x1="${svgWidth - padding}" y1="38"
+                      x2="${svgWidth - padding}" y2="52"
+                      stroke="currentColor"
+                      stroke-width="1.5"/>
+
+                <text x="${svgWidth / 2}" y="30"
+                      text-anchor="middle"
+                      fill="currentColor"
+                      font-size="16"
+                      font-weight="bold">
+                    TOTAL WIDTH: ${totalWidth.toFixed(3)}"
+                </text>
+
+            </svg>
+            </div>
+        </div>
+    `;
+
+    diagram.innerHTML = svg;
+    results.style.display = "block";
 }
 function calculateFourPointSaddle() {
 
