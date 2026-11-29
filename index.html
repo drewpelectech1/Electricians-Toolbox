@@ -459,7 +459,7 @@ const categories = {
       {
         name: "Parallel Offset Calculator",
         description: "Calculate parallel conduit offsets",
-        action: "soon"
+        action: "parallel"
       }
     ]
   },
@@ -523,6 +523,7 @@ function hideAllPages() {
   document.getElementById("calculatorPage").classList.add("hidden");
   document.getElementById("saddleCalculator").style.display = "none";
 document.getElementById("fourPointSaddle").style.display = "none";
+document.getElementById("parallelOffset").style.display = "none";
 }
 
 function showHome() {
@@ -565,6 +566,8 @@ function openCategory(category) {
   } else if (tool.action === "saddle4") {
     openFourPointSaddle();
 
+  } else if (tool.action === "parallel") {
+    parallelOffset();
   } else {
     alert("This tool is coming soon!");
   }
@@ -610,7 +613,10 @@ function openCalculator() {
     hideAllPages();
     document.getElementById("fourPointSaddle").style.display = "block";
 }
-
+function openParallelOffset() {
+    hideAllPages();
+    document.getElementById("parallelOffset").style.display = "block";
+}
 function calculateSaddle() {
   const height = parseMeasurement(
     document.getElementById("saddleHeight").value
@@ -908,7 +914,12 @@ function resetCalculator() {
 
   </div>
 </div>
+<div id="parallelOffset" style="display: none;">
+    <button onclick="showCategory()">← BACK TO CONDUIT CALCULATORS</button>
+    <h2>PARALLEL OFFSET PLANNER</h2>
 
+    <p>Plan and align multiple conduits together.</p>
+</div>
 <script>
 function calculateFourPointSaddle() {
 
