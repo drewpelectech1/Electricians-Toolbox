@@ -1100,9 +1100,9 @@ function resetCalculator() {
         <table style="width:100%;border-collapse:collapse;">
             <thead>
                 <tr>
-                    <th style="padding:8px;border-bottom:1px solid #ccc;">Conduit</th>
-                    <th style="padding:8px;border-bottom:1px solid #ccc;">Size</th>
-                    <th style="padding:8px;border-bottom:1px solid #ccc;">Centerline (in.)</th>
+                    <th style="padding:8px;border-bottom:1px solid #ccc;text-align:center;">Conduit</th>
+<th style="padding:8px;border-bottom:1px solid #ccc;text-align:center;">Size</th>
+<th style="padding:8px;border-bottom:1px solid #ccc;text-align:center;">Centerline (in.)</th>
                 </tr>
             </thead>
             <tbody>
@@ -1111,9 +1111,9 @@ function resetCalculator() {
     for (let i = 0; i < count; i++) {
         tableHTML += `
             <tr>
-                <td style="padding:8px;border-bottom:1px solid #ddd;">${i + 1}</td>
-                <td style="padding:8px;border-bottom:1px solid #ddd;">${pipeSizes[i]}"</td>
-<td style="padding:8px;border-bottom:1px solid #ddd;">${decimalToFractionUp(positions[i])}</td>            </tr>
+                <td style="padding:8px;border-bottom:1px solid #ddd;text-align:center;">${i + 1}</td>
+<td style="padding:8px;border-bottom:1px solid #ddd;text-align:center;">${pipeSizes[i]}</td>
+<td style="padding:8px;border-bottom:1px solid #ddd;text-align:center;">${decimalToFractionUp(positions[i])}</td>            </tr>
         `;
     }
 
