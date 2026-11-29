@@ -300,41 +300,53 @@ background-repeat: no-repeat;
 /* INDUSTRIAL TILES */
 
 #homePage .tile {
-    position: relative;
-    overflow: hidden;
-    font-family: 'Exo 2', sans-serif;
-    background:
-        linear-gradient(145deg, #303943, #141a21 65%, #202a34);
-    border: 2px solid #526273;
-    border-radius: 14px;
-    box-shadow:
-        inset 0 1px 0 rgba(255,255,255,0.12),
-        inset 0 -5px 15px rgba(0,0,0,0.5),
-        0 5px 12px rgba(0,0,0,0.45);
-    transition:
-        transform 0.18s ease,
-        box-shadow 0.18s ease,
-        border-color 0.18s ease;
+  position: relative;
+  overflow: hidden;
+  font-family: 'Exo 2', sans-serif;
+
+  /* ARMOR: STEEL FRAME + BLACK MESH */
+  background:
+    radial-gradient(circle at 12px 12px, #aeb4bb 0 3px, #454b52 4px 6px, #171a1d 7px),
+    radial-gradient(circle at calc(100% - 12px) 12px, #aeb4bb 0 3px, #454b52 4px 6px, #171a1d 7px),
+    radial-gradient(circle at 12px calc(100% - 12px), #aeb4bb 0 3px, #454b52 4px 6px, #171a1d 7px),
+    radial-gradient(circle at calc(100% - 12px) calc(100% - 12px), #aeb4bb 0 3px, #454b52 4px 6px, #171a1d 7px),
+    repeating-linear-gradient(45deg, #181b1f 0px, #181b1f 3px, #22262b 3px, #22262b 6px),
+    linear-gradient(145deg, #424950, #171a1e 45%, #343a40);
+
+  border: 3px solid #858c93;
+  border-radius: 16px;
+
+  box-shadow:
+    inset 0 1px 2px rgba(255,255,255,0.35),
+    inset 0 -4px 8px rgba(0,0,0,0.75),
+    0 5px 12px rgba(0,0,0,0.55);
+
+  transition:
+    transform 0.18s ease,
+    box-shadow 0.18s ease,
+    border-color 0.18s ease;
 }
 
 /* BLUE INDUSTRIAL ACCENT */
 
 #homePage .tile::before {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    height: 3px;
-    background: linear-gradient(
-        90deg,
-        transparent,
-        #00aaff,
-        #56c8ff,
-        #00aaff,
-        transparent
+  content: "";
+  position: absolute;
+  inset: 6px;
+  border-radius: 10px;
+  border: 1px solid rgba(190, 198, 205, 0.35);
+  background:
+    linear-gradient(
+      180deg,
+      rgba(255,255,255,0.10),
+      transparent 18%,
+      transparent 82%,
+      rgba(0,0,0,0.25)
     );
-    box-shadow: 0 0 12px #008cff;
+  box-shadow:
+    inset 0 1px 2px rgba(255,255,255,0.12),
+    inset 0 0 0 1px rgba(0,0,0,0.25);
+  pointer-events: none;
 }
 
 /* TILE TITLES */
@@ -363,17 +375,18 @@ background-repeat: no-repeat;
     filter: drop-shadow(0 0 5px rgba(0,150,255,0.35));
 }
 
-/* DESKTOP HOVER EFFECT */
+/* INDUSTRIAL HOVER EFFECT */
 
 @media (hover: hover) {
-    #homePage .tile:hover {
-        transform: translateY(-4px);
-        border-color: #00aaff;
-        box-shadow:
-            inset 0 1px 0 rgba(255,255,255,0.15),
-            0 0 18px rgba(0,145,255,0.35),
-            0 8px 18px rgba(0,0,0,0.5);
-    }
+  #homePage .tile:hover {
+    transform: translateY(-3px);
+    border-color: #f97316;
+    box-shadow:
+      inset 0 1px 0 rgba(255,255,255,0.25),
+      inset 0 0 0 1px rgba(249,115,22,0.25),
+      0 0 12px rgba(249,115,22,0.20),
+      0 8px 18px rgba(0,0,0,0.6);
+  }
 }
 
 /* PRESS EFFECT */
@@ -455,7 +468,7 @@ background-repeat: no-repeat;
     transition: transform 0.2s, box-shadow 0.2s;
 }
 
-/* BLUE EDGE LIGHTING */
+/* ORANGE EDGE LIGHTING */
 .tile::before {
     content: "";
     position: absolute;
@@ -463,8 +476,8 @@ background-repeat: no-repeat;
     left: 10%;
     width: 80%;
     height: 3px;
-    background: #00b7ff;
-    box-shadow: 0 0 12px #00b7ff;
+    background: #f97316;
+    box-shadow: 0 0 12px #f97316;
 }
 
 /* TILE ICON */
@@ -478,13 +491,13 @@ background-repeat: no-repeat;
 .tile-title {
     display: block;
     font-family: 'Oxanium', sans-serif;
-    font-weight: 700;
-    font-size: 1.15rem;
+    font-weight: 800;
+    font-size: 1.25rem;
     text-transform: uppercase;
-    letter-spacing: 1px;
+    letter-spacing: 1.5px;
     line-height: 1.35;
-    color: #f8fafc;
-    text-shadow: 0 2px 4px rgba(0,0,0,0.8);
+    color: #ffffff;
+    text-shadow: 0 2px 6px rgba(0,0,0,0.85);
 }
 
 /* SUPPORTING TEXT */
@@ -493,10 +506,11 @@ background-repeat: no-repeat;
     font-family: 'Exo 2', sans-serif;
     font-size: 0.9rem;
     font-weight: 500;
-    letter-spacing: 0.5px;
-    color: #b8c5d3;
+    letter-spacing: 0.7px;
+    color: #c6cbd1;
     margin-top: 10px;
     line-height: 1.4;
+    text-shadow: 0 1px 3px rgba(0,0,0,0.8);
 }
 
 /* TILE HOVER */
@@ -514,16 +528,17 @@ background-repeat: no-repeat;
     }
 
     .tile {
-        padding: 22px 10px;
-    }
-
+    padding: 18px 10px;
+    min-height: 150px;
+}
     .tile-title {
-        font-size: 1.05rem;
-    }
-
+    font-size: 1.1rem;
+    letter-spacing: 1px;
+}
     .tile-description {
-        font-size: 0.85rem;
-    }
+    font-size: 0.8rem;
+    letter-spacing: 0.4px;
+    line-height: 1.35;
 }
 </style>
 </head>
