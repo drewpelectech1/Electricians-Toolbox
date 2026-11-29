@@ -975,9 +975,26 @@ function resetCalculator() {
     <h3>INDIVIDUAL CONDUIT SIZES</h3>
     <div id="parallelPipeSizes"></div>
 </div>
+  <div class="calculator-card">
+    <button onclick="calculateParallelOffset()">CALCULATE PARALLEL OFFSETS</button>
+</div>
+
+<div id="parallelResults" style="display: none;">
+    <div class="calculator-card">
+        <h3>PARALLEL OFFSET RESULTS</h3>
+        <div id="parallelResultsOutput"></div>
+    </div>
+</div>
 
 </div>
   <script>
+    function calculateParallelOffset() {
+    const results = document.getElementById("parallelResults");
+    const output = document.getElementById("parallelResultsOutput");
+
+    results.style.display = "block";
+    output.innerHTML = "Calculation engine coming soon.";
+}
 function calculateFourPointSaddle() {
 
   const height = parseFloat(document.getElementById("fpHeight").value);
