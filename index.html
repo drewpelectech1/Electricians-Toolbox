@@ -1000,6 +1000,24 @@ function resetCalculator() {
 
 </div>
   <script>
+    function decimalToFractionUp(decimal) {
+    const sixteenths = Math.ceil(decimal * 16);
+    const whole = Math.floor(sixteenths / 16);
+    const remainder = sixteenths % 16;
+
+    if (remainder === 0) return `${whole}"`;
+
+    const fractions = {
+        1: "1/16", 2: "1/8", 3: "3/16", 4: "1/4",
+        5: "5/16", 6: "3/8", 7: "7/16", 8: "1/2",
+        9: "9/16", 10: "5/8", 11: "11/16", 12: "3/4",
+        13: "13/16", 14: "7/8", 15: "15/16"
+    };
+
+    return whole > 0
+        ? `${whole} ${fractions[remainder]}"`
+        : fractions[remainder] + '"';
+}
     function calculateParallelOffset() {
     const results = document.getElementById("parallelResults");
     const output = document.getElementById("parallelResultsOutput");
@@ -1084,7 +1102,6 @@ function resetCalculator() {
                 <tr>
                     <th style="padding:8px;border-bottom:1px solid #ccc;">Conduit</th>
                     <th style="padding:8px;border-bottom:1px solid #ccc;">Size</th>
-                    <th style="padding:8px;border-bottom:1px solid #ccc;">OD (in.)</th>
                     <th style="padding:8px;border-bottom:1px solid #ccc;">Centerline (in.)</th>
                 </tr>
             </thead>
@@ -1096,9 +1113,7 @@ function resetCalculator() {
             <tr>
                 <td style="padding:8px;border-bottom:1px solid #ddd;">${i + 1}</td>
                 <td style="padding:8px;border-bottom:1px solid #ddd;">${pipeSizes[i]}"</td>
-                <td style="padding:8px;border-bottom:1px solid #ddd;">${pipeDiameters[i].toFixed(3)}</td>
-                <td style="padding:8px;border-bottom:1px solid #ddd;">${positions[i].toFixed(3)}</td>
-            </tr>
+<td style="padding:8px;border-bottom:1px solid #ddd;">${decimalToFractionUp(positions[i])}</td>            </tr>
         `;
     }
 
