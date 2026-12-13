@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+#<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -993,8 +993,8 @@ const categories = {
     title: "ELECTRICAL REFERENCE",
     description: "",
     tools: [
-{name: "Electrical Formulas", action: "electricalReferences"},
-{name: "Reference Tables", action: "electricalReferences"}
+{name: "Electrical Formulas", action: "soon"},
+{name: "Reference Tables", action: "soon"}
     ]
   },
 
@@ -1068,8 +1068,7 @@ function openCategory(category) {
     openParallelOffset();
 } else if (tool.action === "wireSizing") {
     openWireSizingCalculator();
-} else if (tool.action === "electricalReferences") {
-    openElectricalReferences();
+
 } else {
     alert("This tool is coming soon!");
 }
