@@ -1789,5 +1789,203 @@ function resetFourPointSaddle() {
     
 </script>
 
+<!-- VOLTWISE ELECTRICAL REFERENCES -->
+<section id="electricalReferences" class="page" style="display:none;">
+
+  <div class="page-header">
+    <h1>ELECTRICAL REFERENCES</h1>
+    <p>FIELD BUILT. JOB READY.</p>
+  </div>
+
+  <div class="reference-search">
+    <input
+      type="text"
+      id="referenceSearch"
+      placeholder="Search electrical references..."
+      oninput="searchElectricalReferences()"
+    >
+  </div>
+
+  <div class="reference-grid" id="referenceGrid">
+
+    <button class="reference-tile" onclick="openReferenceCategory('nec')">
+      <span>01</span>
+      <h3>NEC CODE REFERENCES</h3>
+      <p>Articles, requirements &amp; code explanations</p>
+    </button>
+
+    <button class="reference-tile" onclick="openReferenceCategory('wire')">
+      <span>02</span>
+      <h3>WIRE &amp; AMPACITY</h3>
+      <p>Conductor sizing and ampacity tables</p>
+    </button>
+
+    <button class="reference-tile" onclick="openReferenceCategory('conduit')">
+      <span>03</span>
+      <h3>CONDUIT &amp; RACEWAY</h3>
+      <p>Raceway types, dimensions and installation</p>
+    </button>
+
+    <button class="reference-tile" onclick="openReferenceCategory('motors')">
+      <span>04</span>
+      <h3>MOTORS &amp; CONTROLS</h3>
+      <p>Motor circuits and control equipment</p>
+    </button>
+
+    <button class="reference-tile" onclick="openReferenceCategory('grounding')">
+      <span>05</span>
+      <h3>GROUNDING &amp; BONDING</h3>
+      <p>Grounding conductors and bonding</p>
+    </button>
+
+    <button class="reference-tile" onclick="openReferenceCategory('fundamentals')">
+      <span>06</span>
+      <h3>ELECTRICAL FUNDAMENTALS</h3>
+      <p>Formulas, voltage, current and power</p>
+    </button>
+
+  </div>
+
+  <div id="referenceResults"></div>
+
+  <button class="reference-back" onclick="showElectricalReferenceHome()">
+    BACK TO REFERENCES
+  </button>
+
+</section>
+
+<style>
+#electricalReferences {
+  padding: 20px;
+  color: #fff;
+}
+
+#electricalReferences .page-header {
+  text-align: center;
+  margin-bottom: 25px;
+}
+
+#electricalReferences .page-header h1 {
+  color: #ff7900;
+  font-family: 'Oxanium', sans-serif;
+  font-size: 25px;
+}
+
+#electricalReferences .page-header p {
+  letter-spacing: 3px;
+  font-size: 11px;
+}
+
+.reference-search input {
+  width: 100%;
+  padding: 15px;
+  background: #171717;
+  color: white;
+  border: 1px solid #ff7900;
+  border-radius: 6px;
+  box-sizing: border-box;
+  margin-bottom: 20px;
+  font-size: 15px;
+}
+
+.reference-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.reference-tile {
+  background: linear-gradient(145deg, #252525, #101010);
+  color: white;
+  border: 1px solid #444;
+  border-left: 4px solid #ff7900;
+  padding: 17px 12px;
+  min-height: 145px;
+  text-align: left;
+  cursor: pointer;
+  border-radius: 5px;
+}
+
+.reference-tile span {
+  color: #ff7900;
+  font-family: 'Oxanium', sans-serif;
+  font-size: 12px;
+}
+
+.reference-tile h3 {
+  font-family: 'Oxanium', sans-serif;
+  font-size: 13px;
+  margin: 12px 0 8px;
+}
+
+.reference-tile p {
+  color: #aaa;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.reference-back {
+  display: none;
+  width: 100%;
+  padding: 14px;
+  margin-top: 20px;
+  background: #ff7900;
+  color: #111;
+  font-weight: bold;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+@media(max-width:400px) {
+  .reference-grid {
+    grid-template-columns: 1fr;
+  }
+}
+</style>
+
+<script>
+function openReferenceCategory(category) {
+  const names = {
+    nec: "NEC CODE REFERENCES",
+    wire: "WIRE & AMPACITY",
+    conduit: "CONDUIT & RACEWAY",
+    motors: "MOTORS & CONTROLS",
+    grounding: "GROUNDING & BONDING",
+    fundamentals: "ELECTRICAL FUNDAMENTALS"
+  };
+
+  document.getElementById("referenceGrid").style.display = "none";
+  document.getElementById("referenceResults").innerHTML =
+    `<h2 style="color:#ff7900;font-family:Oxanium">
+      ${names[category]}
+    </h2>
+    <p style="color:#aaa">
+      Reference library coming next.
+    </p>`;
+
+  document.querySelector(".reference-back").style.display = "block";
+}
+
+function showElectricalReferenceHome() {
+  document.getElementById("referenceGrid").style.display = "grid";
+  document.getElementById("referenceResults").innerHTML = "";
+  document.querySelector(".reference-back").style.display = "none";
+  document.getElementById("referenceSearch").value = "";
+}
+
+function searchElectricalReferences() {
+  const search = document.getElementById("referenceSearch")
+    .value.toLowerCase();
+
+  document.querySelectorAll(".reference-tile").forEach(tile => {
+    tile.style.display = tile.innerText.toLowerCase().includes(search)
+      ? ""
+      : "none";
+  });
+}
+</script>
+
+
 </body>
 </html>
