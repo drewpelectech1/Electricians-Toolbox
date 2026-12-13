@@ -1092,12 +1092,17 @@ function openCategory(category) {
   hideAllPages();
 
   document.getElementById("categoryPage").classList.remove("hidden");
-}
+
 
 function showCategory() {
   hideAllPages();
   document.getElementById("categoryPage").classList.remove("hidden");
+} else {
+    alert("This tool is coming soon!");
 }
+};
+
+toolsContainer.appendChild(button);
 
 function openCalculator() {
   hideAllPages();
