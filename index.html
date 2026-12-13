@@ -1068,10 +1068,11 @@ function openCategory(category) {
     openParallelOffset();
 } else if (tool.action === "wireSizing") {
     openWireSizingCalculator();
+} else if (tool.action === "electricalReferences") {
+    openElectricalReferences();
 } else {
     alert("This tool is coming soon!");
 }
-};
 
     toolsContainer.appendChild(button);
 
